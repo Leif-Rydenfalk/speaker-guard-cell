@@ -3,7 +3,7 @@
   "info": {
     "title": "speaker.guard",
     "version": "0.1.0",
-    "description": "Field-derived speaker guard membrane over the parity-gated Rust reference binary."
+    "description": "Auto-generated OpenAPI schema for biological cell 'speaker.guard'."
   },
   "components": {
     "securitySchemes": {
@@ -15,7 +15,7 @@
     }
   },
   "paths": {
-    "\\/health": {
+    "/health": {
       "get": {
         "operationId": "health",
         "summary": "Public health probe",
@@ -26,36 +26,10 @@
         }
       }
     },
-    "/ops/HealthOp": {
-      "post": {
-        "operationId": "healthop",
-        "summary": "Health probe: backend binary presence + cell version.",
-        "security": [
-          {
-            "BearerAuth": []
-          }
-        ],
-        "requestBody": {
-          "required": false,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
     "/ops/Check": {
       "post": {
-        "operationId": "check",
-        "summary": "Per-line field-derived speaker verdicts over inline lines or a contained log path; unknown schema fails closed to unknown; require_known acts as the do-not-act gate.",
+        "operationId": "Check",
+        "summary": "Per-line speaker verdicts (JSONL semantics of the reference binary).",
         "security": [
           {
             "BearerAuth": []
@@ -66,22 +40,38 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "payload": {
+                    "type": "string",
+                    "description": "dict"
+                  }
+                },
+                "additionalProperties": true
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "Op result envelope"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden (missing scope)"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
           }
         }
       }
     },
     "/ops/Audit": {
       "post": {
-        "operationId": "audit",
-        "summary": "Tail-audit summary with exact run_audit semantics (buckets, verdict, FAIL-no-rows fail-closed) over a contained log path.",
+        "operationId": "Audit",
+        "summary": "Tail-audit summary with exact run_audit semantics (buckets, verdict,",
         "security": [
           {
             "BearerAuth": []
@@ -92,17 +82,34 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "payload": {
+                    "type": "string",
+                    "description": "dict"
+                  }
+                },
+                "additionalProperties": true
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "Op result envelope"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden (missing scope)"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
           }
         }
       }
     }
-  }
+  },
+  "x-schema-sha256": "1ae6d3031262d5a7eb047a143b7067b89a2b30c2930615077b056da024e9cfc3"
 }

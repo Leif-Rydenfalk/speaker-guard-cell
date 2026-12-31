@@ -6,8 +6,8 @@ Universal human + AI handbook for understanding, calling, deploying, and reprodu
 ```bash
 ce-dot serve /home/asdfghj/dev/speaker-guard-cell --daemon
 TOK=$(ce-dot token mint --tenant org_demo --user alice)
-ce-dot call speaker.guard ping '{}' --token "$TOK"
-ce-dot call speaker.guard ping '{}' --token "$TOK" --via wire
+ce-dot call speaker.guard Check '{}' --token "$TOK"
+ce-dot call speaker.guard Check '{}' --token "$TOK" --via wire
 ```
 
 ## Identity & Capabilities

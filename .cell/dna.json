@@ -11,37 +11,18 @@
   "reproduction": {
     "primary_mode": "native",
     "git_remote": "",
-    "git_commit": "",
+    "git_commit": "acdce6b99f3a951dc660966f72a8f2034d92eb79",
     "docker_present": false,
-    "reproduce_sha256": "8e145862f6231b44c933a098aee9d4860c5e581530f849468ec4b3b594fad2a4"
+    "reproduce_sha256": "5b38f59df5d0d6c7b9efe78c2bc86255bb7d00b30cfa79bb91ff14792a992569"
   },
   "capabilities": [
-    "speaker.guard",
-    "speaker.guard:health",
-    "speaker.guard:check",
-    "speaker.guard:audit"
+    "speaker.guard"
   ],
   "ops": [
     {
-      "name": "HealthOp",
-      "capability": "speaker.guard",
-      "summary": "Health probe: backend binary presence + cell version.",
-      "params": [
-        {
-          "name": "payload",
-          "type": "dict"
-        }
-      ],
-      "http_method": "POST",
-      "http_path": "/ops/HealthOp",
-      "source_file": "app.py",
-      "symbol": "HealthOp",
-      "needs_scope": "speaker.guard:health"
-    },
-    {
       "name": "Check",
       "capability": "speaker.guard",
-      "summary": "Per-line field-derived speaker verdicts over inline lines or a contained log path; unknown schema fails closed to unknown; require_known acts as the do-not-act gate.",
+      "summary": "Per-line speaker verdicts (JSONL semantics of the reference binary).",
       "params": [
         {
           "name": "payload",
@@ -52,12 +33,12 @@
       "http_path": "/ops/Check",
       "source_file": "app.py",
       "symbol": "Check",
-      "needs_scope": "speaker.guard:check"
+      "needs_scope": "speaker.guard:Check"
     },
     {
       "name": "Audit",
       "capability": "speaker.guard",
-      "summary": "Tail-audit summary with exact run_audit semantics (buckets, verdict, FAIL-no-rows fail-closed) over a contained log path.",
+      "summary": "Tail-audit summary with exact run_audit semantics (buckets, verdict,",
       "params": [
         {
           "name": "payload",
@@ -68,21 +49,21 @@
       "http_path": "/ops/Audit",
       "source_file": "app.py",
       "symbol": "Audit",
-      "needs_scope": "speaker.guard:audit"
+      "needs_scope": "speaker.guard:Audit"
     }
   ],
   "schemas": {
     "ce-wire": {
       "path": "schemas/ce-wire.json",
-      "sha256": "4e181a96bf6412539a80dadf33f2e1df09f11b3f2bf9b323343674b0f63540bb"
+      "sha256": "02b6dd6fbbb1e4dae0799f3188c37c6f8d430a56979c4c7eb1b3555adfa4757c"
     },
     "mcp": {
       "path": "schemas/mcp.json",
-      "sha256": "e8540805a35d1274ce5f0f3baa955616a940eece593e9cb3b5ed853cc33b11ae"
+      "sha256": "18b5a8d08fb597825c590cbf4bc5a6d185792e67ce13b5ba9b9b599bf9225d7b"
     },
     "openapi": {
       "path": "schemas/openapi.json",
-      "sha256": "447ba31e3d0262a24516ff2aa90d66fe9449d711261d670e9bb3e8e6685a039d"
+      "sha256": "25644614c949bb1af931e6cf6faacbd9bf2b180573240c93bd5f2cf89104368b"
     }
   },
   "apis": [
@@ -184,6 +165,6 @@
     "default_budget_cents": 5000,
     "state_isolation": "per-tenant-sha256-namespace"
   },
-  "env_sha256": "269f15795188eb1dfef6fd90aa830582b5418a8f5aa21eb3325822bb3dcab43c",
-  "dna_sha256": "58f5e938bc6998e7fee5359e65eb13174649f84007838b3d30f72a78f5a842f8"
+  "env_sha256": "0584947d7c625364a6b6e00a788e97ca8080ff1302cf5c3f581387d1e1dff713",
+  "dna_sha256": "23e38ed2237b6524f4301fd1d7f449c34646dbf913f5edfed4745f99611831b5"
 }

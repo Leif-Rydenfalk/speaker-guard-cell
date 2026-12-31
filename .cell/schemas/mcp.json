@@ -4,23 +4,9 @@
   "version": "0.1.0",
   "tools": [
     {
-      "name": "speaker.guard.healthop",
-      "op": "HealthOp",
-      "description": "Health probe: backend binary presence + cell version.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "payload": {
-            "type": "string"
-          }
-        },
-        "additionalProperties": true
-      }
-    },
-    {
-      "name": "speaker.guard.check",
+      "name": "speaker.guard.Check",
       "op": "Check",
-      "description": "Per-line field-derived speaker verdicts over inline lines or a contained log path; unknown schema fails closed to unknown; require_known acts as the do-not-act gate.",
+      "description": "Per-line speaker verdicts (JSONL semantics of the reference binary).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -32,9 +18,9 @@
       }
     },
     {
-      "name": "speaker.guard.audit",
+      "name": "speaker.guard.Audit",
       "op": "Audit",
-      "description": "Tail-audit summary with exact run_audit semantics (buckets, verdict, FAIL-no-rows fail-closed) over a contained log path.",
+      "description": "Tail-audit summary with exact run_audit semantics (buckets, verdict,",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -45,5 +31,6 @@
         "additionalProperties": true
       }
     }
-  ]
+  ],
+  "x-schema-sha256": "1f99055c29121da3ec839817ae8f78e794f2a31fcb5522e73282b6c82c9fe55b"
 }

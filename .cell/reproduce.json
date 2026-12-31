@@ -25,12 +25,12 @@
       "description": "Bind to healthy mesh peer when local device lacks hardware/OS requirements"
     }
   ],
-  "env_sha256": "269f15795188eb1dfef6fd90aa830582b5418a8f5aa21eb3325822bb3dcab43c",
+  "env_sha256": "0584947d7c625364a6b6e00a788e97ca8080ff1302cf5c3f581387d1e1dff713",
   "git": {
-    "present": false,
+    "present": true,
     "remote": "",
-    "branch": "",
-    "commit": "",
+    "branch": "master",
+    "commit": "acdce6b99f3a951dc660966f72a8f2034d92eb79",
     "subdir": ""
   },
   "docker": {
@@ -57,8 +57,8 @@
   },
   "ce_net_snapshot": {
     "archive_path": ".cell/snapshot.tar.gz",
-    "sha256": "",
-    "size_bytes": 0,
+    "sha256": "bda3785c3f7d124e0966410a700385887678c789b0cf4c676b1a8ae2101ff615",
+    "size_bytes": 6927,
     "requires_git": false,
     "requires_docker": false
   },
@@ -66,5 +66,5 @@
     "source_dir": "/home/asdfghj/dev/speaker-guard-cell",
     "backward_compatible_cell_toml": false
   },
-  "reproduce_sha256": "8e145862f6231b44c933a098aee9d4860c5e581530f849468ec4b3b594fad2a4"
+  "reproduce_sha256": "5b38f59df5d0d6c7b9efe78c2bc86255bb7d00b30cfa79bb91ff14792a992569"
 }

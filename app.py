@@ -22,8 +22,21 @@ import tempfile
 import time
 from pathlib import Path
 
-BIN = Path(os.environ.get("SPEAKER_GUARD_BIN",
-                           str(Path.home() / "dev/speaker-guard/target/release/speaker-guard")))
+def _find_bin() -> Path:
+    env = os.environ.get("SPEAKER_GUARD_BIN")
+    if env:
+        return Path(env)
+    home = Path.home()
+    # bin/ copy first: the fleet disk-guard janitor reclaims stale cargo target/ dirs,
+    # so target/release/speaker-guard can vanish under a running cell.
+    for p in (home / "dev/speaker-guard/bin/speaker-guard",
+              home / "dev/speaker-guard/target/release/speaker-guard"):
+        if p.is_file():
+            return p
+    return home / "dev/speaker-guard/bin/speaker-guard"
+
+
+BIN = _find_bin()
 MAX_LINES_BYTES = 8 * 1024 * 1024   # 8 MB of inline lines per call
 MAX_FILE_BYTES = 64 * 1024 * 1024   # 64 MB log tail per Audit call
 CELL_VERSION = "0.1.0"
