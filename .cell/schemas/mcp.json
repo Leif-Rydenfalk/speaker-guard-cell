@@ -1,0 +1,49 @@
+{
+  "schema": "ce-dot/mcp@1",
+  "server": "speaker.guard",
+  "version": "0.1.0",
+  "tools": [
+    {
+      "name": "speaker.guard.healthop",
+      "op": "HealthOp",
+      "description": "Health probe: backend binary presence + cell version.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "speaker.guard.check",
+      "op": "Check",
+      "description": "Per-line field-derived speaker verdicts over inline lines or a contained log path; unknown schema fails closed to unknown; require_known acts as the do-not-act gate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "speaker.guard.audit",
+      "op": "Audit",
+      "description": "Tail-audit summary with exact run_audit semantics (buckets, verdict, FAIL-no-rows fail-closed) over a contained log path.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  ]
+}

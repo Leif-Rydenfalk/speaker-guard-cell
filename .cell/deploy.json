@@ -1,0 +1,88 @@
+{
+  "schema": "ce-dot/deploy@1",
+  "cell": "speaker.guard",
+  "runtime": "python",
+  "entrypoint": "app.py",
+  "health": {
+    "http_path": "/health",
+    "wire_op": "HealthOp",
+    "timeout_ms": 5000
+  },
+  "env_vars": [],
+  "secret_refs": [],
+  "auth_bridge": {
+    "provider": "auth.oidc-bridge",
+    "schemes": [
+      "ce-dot-v1",
+      "ce-cap-v1",
+      "auth.oidc-bridge"
+    ],
+    "default_deny": true
+  },
+  "mesh_primitives": [
+    "mesh.auth@1",
+    "mesh.pubsub@1",
+    "mesh.replicate@1",
+    "mesh.discover@1",
+    "mesh.route@1",
+    "mesh.consensus@1",
+    "mesh.mitosis@1",
+    "mesh.session@1"
+  ],
+  "scaling": {
+    "multi_tenant": true,
+    "min_replicas": 1,
+    "max_replicas": 16,
+    "mitosis_on_cpu_pct": 80
+  },
+  "commands": {
+    "serve": "ce-dot serve /home/asdfghj/dev/speaker-guard-cell --daemon",
+    "wrap": "ce-dot wrap /home/asdfghj/dev/speaker-guard-cell --upstream http://127.0.0.1:8080 --daemon",
+    "resolve_deps": "ce-dot deps resolve /home/asdfghj/dev/speaker-guard-cell",
+    "pack_snapshot": "ce-dot pack /home/asdfghj/dev/speaker-guard-cell",
+    "stop": "ce-dot stop speaker.guard"
+  },
+  "external_infra": [],
+  "compose_classification": {
+    "external_infra": [],
+    "internal_services": [],
+    "ui_cells": []
+  },
+  "deploy_sha256": "69ffe9583a004e018a8f6ed0b958cc8e40458448f3859a22d4b245a91c9b58a4",
+  "resource_dna": {
+    "schema": "ce-dot/resource-dna@1",
+    "tier": "on_demand",
+    "budget": {
+      "slice": "ce-cells.slice",
+      "cpu_weight": 60,
+      "io_weight": 40,
+      "memory_low_mb": 0,
+      "memory_max_mb": 512,
+      "memory_swap_max_mb": 128,
+      "oom_score_adjust": 200
+    },
+    "lifecycle": {
+      "wake_mode": "hybrid",
+      "idle_timeout_sec": 900,
+      "drain_grace_sec": 8,
+      "never_sleep": false,
+      "never_kill": false,
+      "graceful_only": true
+    },
+    "placement": {
+      "allowed_node_roles": [
+        "ops",
+        "desktop",
+        "laptop",
+        "workstation",
+        "llm"
+      ]
+    },
+    "storage_policy": {
+      "ephemeral_ttl_h": 48,
+      "cold_tier": "r2",
+      "backup_r2": true,
+      "max_scratch_mb": 256
+    }
+  }
+}

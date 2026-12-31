@@ -1,0 +1,70 @@
+{
+  "schema": "ce-dot/reproduce@1",
+  "cell": "speaker.guard",
+  "zero_touch_upstream": true,
+  "primary_mode": "native",
+  "fallback_chain": [
+    {
+      "step": 1,
+      "mode": "git+docker",
+      "requires": [
+        "git",
+        "docker"
+      ]
+    },
+    {
+      "step": 2,
+      "mode": "ce-net-snapshot",
+      "requires": [],
+      "archive": ".cell/snapshot.tar.gz"
+    },
+    {
+      "step": 3,
+      "mode": "remote-bind",
+      "requires": [],
+      "description": "Bind to healthy mesh peer when local device lacks hardware/OS requirements"
+    }
+  ],
+  "env_sha256": "269f15795188eb1dfef6fd90aa830582b5418a8f5aa21eb3325822bb3dcab43c",
+  "git": {
+    "present": false,
+    "remote": "",
+    "branch": "",
+    "commit": "",
+    "subdir": ""
+  },
+  "docker": {
+    "present": false,
+    "dockerfile": "",
+    "compose_file": "",
+    "base_image": "",
+    "image_tag": "",
+    "exposed_ports": [],
+    "build_cmd": [],
+    "run_cmd": [],
+    "docker_available": true
+  },
+  "native": {
+    "runtime": "python",
+    "entrypoint": "app.py",
+    "install_cmd": [],
+    "serve_cmd": [
+      "ce-dot",
+      "serve",
+      "."
+    ],
+    "healthcheck": "GET /health"
+  },
+  "ce_net_snapshot": {
+    "archive_path": ".cell/snapshot.tar.gz",
+    "sha256": "",
+    "size_bytes": 0,
+    "requires_git": false,
+    "requires_docker": false
+  },
+  "ce_net_fallback": {
+    "source_dir": "/home/asdfghj/dev/speaker-guard-cell",
+    "backward_compatible_cell_toml": false
+  },
+  "reproduce_sha256": "8e145862f6231b44c933a098aee9d4860c5e581530f849468ec4b3b594fad2a4"
+}

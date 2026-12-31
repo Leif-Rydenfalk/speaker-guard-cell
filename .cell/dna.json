@@ -1,0 +1,189 @@
+{
+  "schema": "ce-dot/dna@1",
+  "id": "cell:speaker.guard@0.1.0",
+  "name": "speaker.guard",
+  "version": "0.1.0",
+  "runtime": "python",
+  "entrypoint": "app.py",
+  "source_dir": "/home/asdfghj/dev/speaker-guard-cell",
+  "zero_touch_upstream": true,
+  "backward_compatible_cell_toml": false,
+  "reproduction": {
+    "primary_mode": "native",
+    "git_remote": "",
+    "git_commit": "",
+    "docker_present": false,
+    "reproduce_sha256": "8e145862f6231b44c933a098aee9d4860c5e581530f849468ec4b3b594fad2a4"
+  },
+  "capabilities": [
+    "speaker.guard",
+    "speaker.guard:health",
+    "speaker.guard:check",
+    "speaker.guard:audit"
+  ],
+  "ops": [
+    {
+      "name": "HealthOp",
+      "capability": "speaker.guard",
+      "summary": "Health probe: backend binary presence + cell version.",
+      "params": [
+        {
+          "name": "payload",
+          "type": "dict"
+        }
+      ],
+      "http_method": "POST",
+      "http_path": "/ops/HealthOp",
+      "source_file": "app.py",
+      "symbol": "HealthOp",
+      "needs_scope": "speaker.guard:health"
+    },
+    {
+      "name": "Check",
+      "capability": "speaker.guard",
+      "summary": "Per-line field-derived speaker verdicts over inline lines or a contained log path; unknown schema fails closed to unknown; require_known acts as the do-not-act gate.",
+      "params": [
+        {
+          "name": "payload",
+          "type": "dict"
+        }
+      ],
+      "http_method": "POST",
+      "http_path": "/ops/Check",
+      "source_file": "app.py",
+      "symbol": "Check",
+      "needs_scope": "speaker.guard:check"
+    },
+    {
+      "name": "Audit",
+      "capability": "speaker.guard",
+      "summary": "Tail-audit summary with exact run_audit semantics (buckets, verdict, FAIL-no-rows fail-closed) over a contained log path.",
+      "params": [
+        {
+          "name": "payload",
+          "type": "dict"
+        }
+      ],
+      "http_method": "POST",
+      "http_path": "/ops/Audit",
+      "source_file": "app.py",
+      "symbol": "Audit",
+      "needs_scope": "speaker.guard:audit"
+    }
+  ],
+  "schemas": {
+    "ce-wire": {
+      "path": "schemas/ce-wire.json",
+      "sha256": "4e181a96bf6412539a80dadf33f2e1df09f11b3f2bf9b323343674b0f63540bb"
+    },
+    "mcp": {
+      "path": "schemas/mcp.json",
+      "sha256": "e8540805a35d1274ce5f0f3baa955616a940eece593e9cb3b5ed853cc33b11ae"
+    },
+    "openapi": {
+      "path": "schemas/openapi.json",
+      "sha256": "447ba31e3d0262a24516ff2aa90d66fe9449d711261d670e9bb3e8e6685a039d"
+    }
+  },
+  "apis": [
+    "ce-wire",
+    "http/rest",
+    "mcp"
+  ],
+  "mesh_primitives": [
+    "mesh.auth@1",
+    "mesh.pubsub@1",
+    "mesh.replicate@1",
+    "mesh.discover@1",
+    "mesh.route@1",
+    "mesh.consensus@1",
+    "mesh.mitosis@1",
+    "mesh.session@1"
+  ],
+  "requirements": {
+    "os": "linux",
+    "arch": "aarch64",
+    "min_cpus": 1,
+    "host_cpus": 16,
+    "min_ram_mb": 64,
+    "gpu_required": false,
+    "gpu_available": false,
+    "peripherals": [],
+    "targets": {
+      "platforms": [
+        "linux",
+        "macos",
+        "windows",
+        "web",
+        "ios",
+        "android",
+        "edge"
+      ],
+      "arches": [
+        "x86_64",
+        "arm64",
+        "armv7",
+        "wasm32"
+      ],
+      "ui_surfaces": [
+        "web",
+        "native-tauri",
+        "native-swift",
+        "ios",
+        "android"
+      ],
+      "edge_compatible": true
+    }
+  },
+  "resource_dna": {
+    "schema": "ce-dot/resource-dna@1",
+    "tier": "on_demand",
+    "budget": {
+      "slice": "ce-cells.slice",
+      "cpu_weight": 60,
+      "io_weight": 40,
+      "memory_low_mb": 0,
+      "memory_max_mb": 512,
+      "memory_swap_max_mb": 128,
+      "oom_score_adjust": 200
+    },
+    "lifecycle": {
+      "wake_mode": "hybrid",
+      "idle_timeout_sec": 900,
+      "drain_grace_sec": 8,
+      "never_sleep": false,
+      "never_kill": false,
+      "graceful_only": true
+    },
+    "placement": {
+      "allowed_node_roles": [
+        "ops",
+        "desktop",
+        "laptop",
+        "workstation",
+        "llm"
+      ]
+    },
+    "storage_policy": {
+      "ephemeral_ttl_h": 48,
+      "cold_tier": "r2",
+      "backup_r2": true,
+      "max_scratch_mb": 256
+    }
+  },
+  "auth": {
+    "multi_tenant": true,
+    "default_deny": true,
+    "schemes": [
+      "ce-dot-v1",
+      "ce-cap-v1",
+      "auth.oidc-bridge"
+    ],
+    "oidc_bridge": "auth.oidc-bridge",
+    "default_rate_limit_rpm": 120,
+    "default_budget_cents": 5000,
+    "state_isolation": "per-tenant-sha256-namespace"
+  },
+  "env_sha256": "269f15795188eb1dfef6fd90aa830582b5418a8f5aa21eb3325822bb3dcab43c",
+  "dna_sha256": "58f5e938bc6998e7fee5359e65eb13174649f84007838b3d30f72a78f5a842f8"
+}

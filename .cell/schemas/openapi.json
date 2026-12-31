@@ -1,0 +1,108 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "speaker.guard",
+    "version": "0.1.0",
+    "description": "Field-derived speaker guard membrane over the parity-gated Rust reference binary."
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "ce-dot-v1 / ce-cap-v1"
+      }
+    }
+  },
+  "paths": {
+    "\\/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "Public health probe",
+        "responses": {
+          "200": {
+            "description": "Healthy"
+          }
+        }
+      }
+    },
+    "/ops/HealthOp": {
+      "post": {
+        "operationId": "healthop",
+        "summary": "Health probe: backend binary presence + cell version.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/ops/Check": {
+      "post": {
+        "operationId": "check",
+        "summary": "Per-line field-derived speaker verdicts over inline lines or a contained log path; unknown schema fails closed to unknown; require_known acts as the do-not-act gate.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/ops/Audit": {
+      "post": {
+        "operationId": "audit",
+        "summary": "Tail-audit summary with exact run_audit semantics (buckets, verdict, FAIL-no-rows fail-closed) over a contained log path.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}

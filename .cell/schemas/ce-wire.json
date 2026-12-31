@@ -1,0 +1,52 @@
+{
+  "schema": "ce-dot/ce-wire@1",
+  "api": "speaker.guard",
+  "version": "0.1.0",
+  "capabilities": [
+    "speaker.guard",
+    "speaker.guard:health",
+    "speaker.guard:check",
+    "speaker.guard:audit"
+  ],
+  "ops": [
+    {
+      "id": 1,
+      "name": "HealthOp",
+      "capability": "speaker.guard",
+      "needs": "speaker.guard:health",
+      "params": [
+        {
+          "name": "payload",
+          "type": "dict"
+        }
+      ],
+      "summary": "Health probe: backend binary presence + cell version."
+    },
+    {
+      "id": 2,
+      "name": "Check",
+      "capability": "speaker.guard",
+      "needs": "speaker.guard:check",
+      "params": [
+        {
+          "name": "payload",
+          "type": "dict"
+        }
+      ],
+      "summary": "Per-line field-derived speaker verdicts over inline lines or a contained log path; unknown schema fails closed to unknown; require_known acts as the do-not-act gate."
+    },
+    {
+      "id": 3,
+      "name": "Audit",
+      "capability": "speaker.guard",
+      "needs": "speaker.guard:audit",
+      "params": [
+        {
+          "name": "payload",
+          "type": "dict"
+        }
+      ],
+      "summary": "Tail-audit summary with exact run_audit semantics (buckets, verdict, FAIL-no-rows fail-closed) over a contained log path."
+    }
+  ]
+}
