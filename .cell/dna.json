@@ -50,6 +50,22 @@
       "source_file": "app.py",
       "symbol": "Audit",
       "needs_scope": "speaker.guard:Audit"
+    },
+    {
+      "name": "HealthOp",
+      "capability": "speaker.guard",
+      "summary": "Cell health: backend reference binary presence, cell version.",
+      "params": [
+        {
+          "name": "payload",
+          "type": "dict"
+        }
+      ],
+      "http_method": "POST",
+      "http_path": "/ops/HealthOp",
+      "source_file": "app.py",
+      "symbol": "HealthOp",
+      "needs_scope": "speaker.guard:HealthOp"
     }
   ],
   "schemas": {
@@ -166,5 +182,5 @@
     "state_isolation": "per-tenant-sha256-namespace"
   },
   "env_sha256": "0584947d7c625364a6b6e00a788e97ca8080ff1302cf5c3f581387d1e1dff713",
-  "dna_sha256": "23e38ed2237b6524f4301fd1d7f449c34646dbf913f5edfed4745f99611831b5"
+  "dna_sha256": "b250b6614f0f8a79f8a3cb409821b6ee5d68b61de26e8c209e577c51710d6c0a"
 }
